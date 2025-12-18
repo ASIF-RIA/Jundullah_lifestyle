@@ -12,6 +12,7 @@ import '../../models/poster.dart';
 import '../../models/product.dart';
 import '../../models/sub_category.dart';
 import '../../services/http_services.dart';
+import '../../utility/constants.dart';
 import '../../utility/snack_bar_helper.dart';
 
 class DataProvider extends ChangeNotifier {
@@ -59,7 +60,9 @@ class DataProvider extends ChangeNotifier {
 
   Future<List<Category>> getAllCategories({bool showSnack = false}) async {
     try {
+      log('🔵 DataProvider: Fetching categories from $SERVER_URL/categories');
       Response response = await service.getItems(endpointUrl: 'categories');
+      log('🔵 DataProvider: Categories response - Status: ${response.statusCode}, IsOk: ${response.isOk}');
 
       if (response.isOk) {
         ApiResponse<List<Category>> apiResponse =

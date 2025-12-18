@@ -6,6 +6,7 @@ import 'package:flutter_cart/cart.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:nexara_cart/screen/auth_screen/register_screen.dart';
+import 'package:nexara_cart/screen/diagnostic_screen.dart';
 import 'package:nexara_cart/utility/constants.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
@@ -103,7 +104,7 @@ class MyApp extends StatelessWidget {
         },
       ),
       debugShowCheckedModeBanner: false,
-      home: const RegisterScreen(), // Always open registration page first
+      home: const RegisterScreen(), // Registration screen
       theme: AppTheme.lightAppTheme,
     );
   }

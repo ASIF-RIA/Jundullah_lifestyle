@@ -9,9 +9,13 @@ import '../utility/constants.dart';
 class HttpService {
   Future<Response> getItems({required String endpointUrl}) async {
     try {
-      return await GetConnect().get('$SERVER_URL/$endpointUrl');
+      final url = '$SERVER_URL/$endpointUrl';
+      log('🌐 HTTP GET: $url');
+      final response = await GetConnect().get(url);
+      log('🌐 HTTP Response: ${response.statusCode} - ${response.statusText}');
+      return response;
     } catch (e) {
-      log('Error: $e');
+      log('❌ HTTP Error: $e');
       return Response(
           body: json.encode({'error': e.toString()}), statusCode: 500);
     }
